@@ -1,0 +1,20 @@
+{
+  "name": "food-mcp-copilot-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Canadian Food & Safety: read-only MCP server for Microsoft 365 Copilot over CFIA recalls, Canadian Nutrient File, Open Food Facts and Statistics Canada food prices",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "start:stdio": "node src/stdio.mjs",
+    "test": "node --test test/unit.test.mjs test/real-data.test.mjs",
+    "test:live": "node --test test/live.test.mjs",
+    "fetch-data": "node scripts/fetch-data.mjs",
+    "sync-tools": "node scripts/sync-tools.mjs",
+    "make-icons": "node scripts/make-icons.mjs"
+  },
+  "license": "MIT"
+}

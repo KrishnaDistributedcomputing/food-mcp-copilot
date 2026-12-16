@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canadian Food &amp; Safety for Microsoft 365 Copilot</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/icon.png" alt="" width="40" height="40"><div><h1>Canadian Food &amp; Safety</h1><p>Food recalls, allergy alerts, nutrition and food prices for Microsoft 365 Copilot · live demo over the same MCP tools Copilot calls</p></div></div>
+  <div id="stats" class="stats">Loading data…</div>
+</header>
+<nav>
+  <button data-tab="recalls" class="active">Food recalls</button>
+  <button data-tab="allergy">Allergy alerts</button>
+  <button data-tab="nutrition">Nutrition</button>
+  <button data-tab="product">Packaged product</button>
+  <button data-tab="prices">Food prices</button>
+</nav>
+<main>
+  <section id="tab-recalls" class="tab active">
+    <form id="f-recalls" class="row">
+      <input id="r-q" placeholder="Product, brand or issue, e.g. enoki, cheese listeria">
+      <select id="r-hz"><option value="">Any hazard</option><option>allergen</option><option>microbial</option><option>extraneous material</option><option>chemical</option><option>quality</option></select>
+      <select id="r-cl"><option value="">Any class</option><option value="1">Class 1 (high risk)</option><option value="2">Class 2</option><option value="3">Class 3</option></select>
+      <button>Search</button> <a class="dl" id="r-csv" href="/api/v1/export.csv?dataset=recalls">Download CSV</a>
+    </form>
+    <div id="recalls-out"></div>
+  </section>
+  <section id="tab-allergy" class="tab">
+    <form id="f-allergy" class="row">
+      <select id="a-al"><option value="">All allergens</option><option>milk</option><option>egg</option><option>peanut</option><option>tree nut</option><option>wheat</option><option>gluten</option><option>soy</option><option>sesame</option><option>mustard</option><option>sulphites</option><option>fish</option><option>crustacean</option></select>
+      <label>Last <input id="a-days" type="number" value="60" min="1" max="3650" style="width:5em"> days</label>
+      <button>List alerts</button> <a class="dl" id="a-csv" href="/api/v1/export.csv?dataset=allergy_alerts&days=60">Download CSV</a>
+    </form>
+    <div id="allergy-out"></div>
+  </section>
+  <section id="tab-nutrition" class="tab">
+    <form id="f-nut" class="row"><input id="n-q" placeholder="Food, e.g. lentils boiled, cheddar, apple raw"><button>Search CNF</button></form>
+    <div id="nut-out"></div><div id="nut-detail"></div>
+  </section>
+  <section id="tab-product" class="tab">
+    <form id="f-prod" class="row"><input id="p-q" placeholder="Barcode (e.g. 0068100084245) or product name"><label><input type="checkbox" id="p-ca" checked> Sold in Canada</label><button>Look up</button></form>
+    <div id="prod-out"></div>
+  </section>
+  <section id="tab-prices" class="tab">
+    <form id="f-prices" class="row">
+      <input id="pr-q" placeholder="Product, e.g. eggs, milk, ground beef (blank = all)">
+      <select id="pr-geo"></select>
+      <button>Show prices</button> <a class="dl" id="pr-csv" href="/api/v1/export.csv?dataset=prices">Download CSV</a>
+    </form>
+    <div id="prices-out"></div>
+  </section>
+  <details class="rpc"><summary>Last MCP call (JSON-RPC to /mcp)</summary><pre id="rpc-log">none yet</pre></details>
+</main>
+<footer>
+  Sources: <a href="https://open.canada.ca/data/en/dataset/d38de914-c94c-429b-8ab1-8776c31643e3" target="_blank" rel="noopener">Recalls and Safety Alerts</a> and <a href="https://open.canada.ca/data/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109" target="_blank" rel="noopener">Canadian Nutrient File</a> (Open Government Licence – Canada);
+  <a href="https://world.openfoodfacts.org/data" target="_blank" rel="noopener">Open Food Facts</a> (ODbL);
+  <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501" target="_blank" rel="noopener">Statistics Canada Table 18-10-0245-01</a> (Statistics Canada Open Licence; adapted, not endorsed by Statistics Canada).
+  Not a government service and not medical advice. Always check the official recall notice. Read-only.
+  <br><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/support.html">Support</a> · Created by Krishna
+</footer>
+<script src="/app.js"><\/script>
+</body>
+</html>

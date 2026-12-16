@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "name_for_human": "Canadian Food & Safety",
+  "namespace": "FoodSafety",
+  "description_for_human": "Canadian food recalls, allergy alerts, nutrition and food prices in Copilot.",
+  "description_for_model": "Use the FoodSafety MCP server for Canadian public food data: CFIA food recalls and allergy alerts, Health Canada Canadian Nutrient File nutrients, Open Food Facts packaged product ingredients and allergens, and Statistics Canada monthly average retail food prices. Always call tools instead of guessing; every result is real open data. Cite dates, link the official recall notice, and include the attribution for each source. Read-only. Not medical advice.",
+  "functions": [
+    {
+      "name": "search_food_recalls",
+      "description": "Search Canadian food recalls and safety alerts (CFIA) by product, brand or issue, with hazard type, recall class and date filters. Newest first, with official notice links."
+    },
+    {
+      "name": "recent_allergy_alerts",
+      "description": "Food recalls for undeclared allergens in a recent window, optionally for one allergen, with counts by allergen."
+    },
+    {
+      "name": "search_nutrition",
+      "description": "Find foods in Health Canada's Canadian Nutrient File by words; returns food codes for get_food_nutrients."
+    },
+    {
+      "name": "get_food_nutrients",
+      "description": "Live Canadian Nutrient File nutrient values for one food code, per 100 g and optionally per serving."
+    },
+    {
+      "name": "lookup_product_ingredients",
+      "description": "Ingredients, allergens, traces, Nutri-Score and nutrition facts for a packaged food from Open Food Facts, by barcode or name, plus recalls mentioning its brand."
+    },
+    {
+      "name": "search_food_prices",
+      "description": "Statistics Canada monthly average retail food prices for a month, in Canada or a province, with month and 12-month change."
+    },
+    {
+      "name": "food_price_trends",
+      "description": "Monthly price history and change for one food product, or the latest price across every province (geography all)."
+    },
+    {
+      "name": "export_food_csv",
+      "description": "CSV for Excel (up to 1,000 rows) for recalls, allergy alerts, prices, price history, nutrition search or nutrients, with a direct download link."
+    },
+    {
+      "name": "get_dataset_info",
+      "description": "Data freshness, counts and the exact licence and attribution for each source."
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "RemoteMCPServer",
+      "auth": {
+        "type": "None"
+      },
+      "spec": {
+        "url": "${{MCP_BASE_URL}}/mcp",
+        "mcp_tool_description": {
+          "file": "mcp-tools.json"
+        }
+      },
+      "run_for_functions": [
+        "search_food_recalls",
+        "recent_allergy_alerts",
+        "search_nutrition",
+        "get_food_nutrients",
+        "lookup_product_ingredients",
+        "search_food_prices",
+        "food_price_trends",
+        "export_food_csv",
+        "get_dataset_info"
+      ]
+    }
+  ]
+}

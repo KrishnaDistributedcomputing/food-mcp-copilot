@@ -1,0 +1,19 @@
+{
+  "servers": {
+    "food-safety-http": {
+      "type": "http",
+      "url": "http://localhost:3104/mcp"
+    },
+    "food-safety-azure": {
+      "type": "http",
+      "url": "https://food-mcp-kvenk.azurewebsites.net/mcp"
+    },
+    "food-safety-stdio": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/server/src/stdio.mjs"
+      ]
+    }
+  }
+}

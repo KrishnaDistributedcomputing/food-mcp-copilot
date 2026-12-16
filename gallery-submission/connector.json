@@ -1,0 +1,33 @@
+{
+  "_comment": "DRAFT metadata for a Microsoft 365 Copilot connector listing. Field names mirror the Partner Center form; this is not a Microsoft schema. Nothing has been submitted.",
+  "status": "draft - needs Partner Center enrollment and a business support email before submission",
+  "displayName": "Canadian Food & Safety",
+  "publisher": "Krishna Venkataraman",
+  "shortDescription": "Canadian food recalls, allergy alerts, nutrition and food prices in Copilot.",
+  "longDescription": "Bring Canadian public food data into Microsoft 365 Copilot. Search Canadian Food Inspection Agency food recalls and recent allergy alerts, look up nutrients in Health Canada's Canadian Nutrient File, check ingredients and allergens for packaged products from Open Food Facts, and compare Statistics Canada monthly average retail food prices by province. Export results to CSV for Excel. Useful for grocers, food distributors, restaurant groups, dietitians, school and hospital food services, insurers and journalists. Read-only. Not a government service and not medical advice.",
+  "searchSynonyms": [
+    "food recall",
+    "allergy alert",
+    "CFIA",
+    "undeclared allergen",
+    "nutrition facts",
+    "Canadian Nutrient File",
+    "ingredients",
+    "food prices",
+    "grocery prices",
+    "Statistics Canada"
+  ],
+  "mcpServerUrl": "https://food-mcp-kvenk.azurewebsites.net/mcp",
+  "authentication": "None",
+  "links": {
+    "documentation": "https://github.com/KrishnaDistributedcomputing/food-mcp-copilot",
+    "privacy": "https://food-mcp-kvenk.azurewebsites.net/privacy.html",
+    "terms": "https://food-mcp-kvenk.azurewebsites.net/terms.html",
+    "support": "https://copilot-connection-gallery-kvenk.azurewebsites.net/support.html"
+  },
+  "attribution": [
+    "Contains information licensed under the Open Government Licence – Canada (Recalls and Safety Alerts; Canadian Nutrient File).",
+    "Adapted from Statistics Canada, Table 18-10-0245-01. This does not constitute an endorsement by Statistics Canada of this product.",
+    "Product data from Open Food Facts, Open Database Licence."
+  ]
+}

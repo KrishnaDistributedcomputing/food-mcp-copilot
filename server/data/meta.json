@@ -1,0 +1,19 @@
+{
+  "fetched_at": "2026-12-16T19:26:34.854Z",
+  "recalls": {
+    "source": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json",
+    "source_records": 34536,
+    "food_records": 5580
+  },
+  "prices": {
+    "source": "https://www150.statcan.gc.ca/n1/tbl/csv/18100245-eng.zip",
+    "products": 106,
+    "geographies": 13,
+    "first_month": "2017-01",
+    "latest_month": "2026-10"
+  },
+  "cnf": {
+    "source": "https://food-nutrition.canada.ca/api/canadian-nutrient-file/food/?lang=en&type=json",
+    "foods": 5690
+  }
+}

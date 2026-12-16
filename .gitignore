@@ -1,0 +1,4 @@
+node_modules/
+server/*.log
+copilot-agent/build/
+copilot-agent/env/.env.local
